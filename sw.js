@@ -1,5 +1,5 @@
 // Offline shell. Bump CACHE whenever the app files change.
-const CACHE = 'elaka-report-bd-v3';
+const CACHE = 'elaka-report-bd-v4';
 const FILES = ['./', 'index.html', 'app.js', 'manifest.webmanifest',
                'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
