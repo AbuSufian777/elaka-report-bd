@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#d7263d"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elaka Report BD</title><meta name="description" content="Report local civic problems — roads, water, electricity, waste and safety — track their status, and spot duplicates. Bangla and English, offline-first."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff5f5;color:#241114}
+header{background:linear-gradient(135deg,#8f0f22,#d7263d);color:#fff;padding:28px 18px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h1{margin:0 0 6px;font-size:clamp(28px,6vw,44px)} .sub{opacity:.92;max-width:720px;line-height:1.5}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button,select,input,textarea{font:inherit;border-radius:12px;border:1px solid #e5b7bc;padding:11px 13px;background:#fff;color:#241114}
+button{background:#d7263d;color:#fff;border:0;cursor:pointer;font-weight:650}button.ghost{background:#fff;color:#a31226;border:1px solid #fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ffb3ba;outline-offset:2px}
+main{padding:22px 0 44px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #f0d2d5;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(143,15,34,.07)}
+.card h2,.card h3{margin-top:0;color:#8f0f22}label{display:block;font-weight:650;margin:12px 0 6px}
+input,select,textarea{width:100%}textarea{min-height:86px;resize:vertical}
+.pill{display:inline-block;background:#ffe3e6;color:#8f0f22;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px}
+.muted{color:#6d5559;line-height:1.55}.warn{background:#fff7e6;border:1px solid #f2d492;border-radius:14px;padding:13px;line-height:1.55}
+.item{border-top:1px solid #f3dde0;padding:12px 0}.item:first-child{border-top:0}
+footer{padding:24px 0;color:#6d5559}img.preview{max-width:100%;border-radius:14px;margin-top:10px}
+@media(max-width:560px){header{padding:22px 14px}.card{padding:15px}}
+</style></head><body>
+<header><div class="wrap"><h1>Elaka Report BD</h1><p class="sub" id="subtitle">Report local civic problems — roads, water, electricity, waste and safety — track their status, and spot duplicates. Bangla and English, offline-first.</p>
+<div class="bar"><button class="ghost" id="langBtn" type="button">বাংলা / English</button></div></div></header>
+<main class="wrap">
+<section class="grid">
+ <article class="card"><h2 data-en="Report a problem" data-bn="সমস্যা জানাও">Report a problem</h2>
+ <label for="cat" data-en="Category" data-bn="ধরন">Category</label>
+ <select id="cat"><option value="road">Road / pothole</option><option value="water">Water</option><option value="electricity">Electricity</option><option value="waste">Waste</option><option value="safety">Safety</option><option value="other">Other</option></select>
+ <label for="area" data-en="Area / location" data-bn="এলাকা / জায়গা">Area / location</label><input id="area" placeholder="Matuail, near school gate">
+ <label for="desc" data-en="Description" data-bn="বিবরণ">Description</label><textarea id="desc" placeholder="What is the problem? Since when?"></textarea>
+ <label for="photo" data-en="Photo (preview only, stays on device)" data-bn="ছবি (শুধু প্রিভিউ, ডিভাইসেই থাকে)">Photo (preview only)</label>
+ <input id="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="" hidden>
+ <p id="dup" class="warn" hidden></p>
+ <p><button id="addBtn" type="button" data-en="Save report" data-bn="রিপোর্ট রাখো">Save report</button></p>
+ <p class="muted" data-en="Reports are saved only in this browser. This demo does not send anything to any authority — share the details with your local ward/city office yourself." data-bn="রিপোর্ট শুধু এই ব্রাউজারেই থাকে। এটি কোনো কর্তৃপক্ষের কাছে পাঠায় না — নিজে ওয়ার্ড/সিটি অফিসে জানাও।">Reports are saved only in this browser.</p></article>
+ <article class="card"><h2 data-en="My reports" data-bn="আমার রিপোর্ট">My reports</h2>
+ <div id="stats" aria-live="polite"></div>
+ <label for="search" data-en="Search" data-bn="খুঁজো">Search</label><input id="search" placeholder="road, Matuail...">
+ <label for="filter" data-en="Status filter" data-bn="অবস্থা ফিল্টার">Status filter</label>
+ <select id="filter"><option value="all">All</option><option value="pending">Pending</option><option value="progress">In progress</option><option value="resolved">Resolved</option></select>
+ <div id="list" aria-live="polite"></div></article>
+</section></main>
+<footer class="wrap">Built by Abu Sufian · Free · Works offline after first load · No account, no tracking.</footer>
+<script src="app.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body></html>
